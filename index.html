@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lee Danil — CS Foundation Student | GitHub CV</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['Space Grotesk', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        ink: '#0a0a0a',
+                        paper: '#ffffff',
+                        halftone: '#f4f4f5',
+                        graphite: '#525252',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           MONOCHROME MANGA / ANIME SCREENTONE & PANEL AESTHETIC
+           ========================================================= */
+        :root {
+            --bg-paper: #ffffff;
+            --bg-card: #ffffff;
+            --bg-muted: #f4f4f5;
+            --fg-ink: #0a0a0a;
+            --fg-secondary: #525252;
+            --border-ink: #0a0a0a;
+            --dot-color: rgba(10, 10, 10, 0.11);
+        }
+
+        html.dark {
+            --bg-paper: #0a0a0a;
+            --bg-card: #111111;
+            --bg-muted: #18181b;
+            --fg-ink: #ffffff;
+            --fg-secondary: #a1a1aa;
+            --border-ink: #ffffff;
+            --dot-color: rgba(255, 255, 255, 0.12);
+        }
+
+        body {
+            background-color: var(--bg-paper);
+            color: var(--fg-ink);
+            /* Subtle Manga Screentone Dot Background */
+            background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+            background-size: 16px 16px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        /* Crisp 2px Ink Border + Sharp Manga Offset Shadow */
+        .manga-panel {
+            background-color: var(--bg-card);
+            border: 2px solid var(--border-ink);
+            box-shadow: 4px 4px 0px var(--border-ink);
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+        }
+
+        .manga-panel-hover:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--border-ink);
+        }
+
+        /* Manga Button with Tactile Press */
+        .manga-btn {
+            border: 2px solid var(--border-ink);
+            box-shadow: 2px 2px 0px var(--border-ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+        }
+        .manga-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 3px 3px 0px var(--border-ink);
+        }
+        .manga-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 0px 0px 0px var(--border-ink);
+        }
+
+        /* Halftone Diagonal Strip Accent */
+        .screentone-strip {
+            background-image: radial-gradient(var(--border-ink) 1px, transparent 1px);
+            background-size: 6px 6px;
+        }
+
+        /* Cute Speech Bubble Tail */
+        .speech-bubble {
+            position: relative;
+            background: var(--bg-card);
+            border: 2px solid var(--border-ink);
+            box-shadow: 3px 3px 0px var(--border-ink);
+        }
+        .speech-bubble::before {
+            content: "";
+            position: absolute;
+            left: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-top: 7px solid transparent;
+            border-bottom: 7px solid transparent;
+            border-right: 10px solid var(--border-ink);
+        }
+        .speech-bubble::after {
+            content: "";
+            position: absolute;
+            left: -7px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+            border-right: 8px solid var(--bg-card);
+        }
+
+        @media (max-width: 639px) {
+            .speech-bubble::before {
+                left: 50%;
+                top: -10px;
+                transform: translateX(-50%);
+                border-left: 7px solid transparent;
+                border-right: 7px solid transparent;
+                border-bottom: 10px solid var(--border-ink);
+                border-top: none;
+            }
+            .speech-bubble::after {
+                left: 50%;
+                top: -7px;
+                transform: translateX(-50%);
+                border-left: 5px solid transparent;
+                border-right: 5px solid transparent;
+                border-bottom: 8px solid var(--bg-card);
+                border-top: none;
+            }
+        }
+
+        /* Gentle Float Animation for Mascot */
+        @keyframes chibiFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .chibi-float {
+            animation: chibiFloat 3.4s ease-in-out infinite;
+        }
+
+        /* Inline Edit Mode Highlighting */
+        body.edit-mode [contenteditable="true"] {
+            outline: 1.5px dashed var(--border-ink);
+            outline-offset: 3px;
+            border-radius: 4px;
+            cursor: text;
+        }
+        body.edit-mode [contenteditable="true"]:focus {
+            outline: 2px solid var(--border-ink);
+            background-color: var(--bg-muted);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #71717a;
+            border-radius: 4px;
+        }
+
+        /* =========================================================
+           CRISP 1-PAGE RECRUITER RESUME PRINT STYLESHEET
+           ========================================================= */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 11mm 13mm;
+            }
+
+            html, body {
+                background: #ffffff !important;
+                background-image: none !important;
+                color: #0a0a0a !important;
+                font-size: 10.5px !important;
+                line-height: 1.38 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .manga-panel {
+                background: #ffffff !important;
+                border: 1.5px solid #0a0a0a !important;
+                box-shadow: none !important;
+                border-radius: 6px !important;
+                padding: 10px 12px !important;
+                break-inside: avoid;
+            }
+
+            main {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                gap: 10px !important;
+            }
+
+            h1 {
+                font-size: 20px !important;
+                color: #0a0a0a !important;
+            }
+
+            h2 {
+                font-size: 12px !important;
+                color: #0a0a0a !important;
+            }
+
+            p, li, span, a {
+                color: #18181b !important;
+            }
+
+            .print-url-hint::after {
+                content: " (" attr(data-url) ")";
+                font-size: 8.5px;
+                color: #525252 !important;
+            }
+
+            .project-card {
+                display: flex !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-zinc-900">
+
+    <!-- Top Manga Chapter Bar (Hidden on Print) -->
+    <nav class="no-print sticky top-0 z-40 border-b-2 border-ink dark:border-white bg-white/90 dark:bg-ink/90 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+            <!-- Left: Chapter & Repo Breadcrumb -->
+            <div class="flex items-center gap-2.5 font-mono text-xs sm:text-sm truncate">
+                <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-ink text-white dark:bg-white dark:text-ink rounded">
+                    CH. 01
+                </span>
+                <span id="nav-handle" class="font-semibold truncate">@leedanil</span>
+                <span class="text-zinc-400 hidden sm:inline">/</span>
+                <span class="text-zinc-600 dark:text-zinc-400 hidden sm:inline">foundation-cs.md</span>
+                <span id="edit-pill" class="hidden px-2 py-0.5 text-[10px] font-bold uppercase border border-ink dark:border-white rounded">
+                    Editing
+                </span>
+            </div>
+
+            <!-- Right: Toolbar Buttons -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- Inline Edit Mode -->
+                <button id="btn-edit" onclick="toggleEditMode()"
+                    class="manga-btn inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono font-semibold rounded-md bg-white dark:bg-zinc-900">
+                    <span>✎</span>
+                    <span id="btn-edit-label">Edit Profile</span>
+                </button>
+
+                <!-- Export index.html -->
+                <button onclick="exportIndexHTML()" title="Download standalone index.html for GitHub Pages"
+                    class="manga-btn inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono font-semibold rounded-md bg-ink text-white dark:bg-white dark:text-ink">
+                    <span>↓</span>
+                    <span class="hidden sm:inline">Export</span>
+                    <span>index.html</span>
+                </button>
+
+                <!-- Print / Save 1-Page PDF -->
+                <button onclick="window.print()" title="Print or Save as 1-Page Resume PDF"
+                    class="manga-btn inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono font-semibold rounded-md bg-white dark:bg-zinc-900">
+                    <span>🖨</span>
+                    <span class="hidden md:inline">PDF</span>
+                </button>
+
+                <!-- Inverted Manga Mode Toggle (Strict Black & White) -->
+                <button onclick="toggleInvertedManga()" aria-label="Toggle Inverted Monochrome Manga Mode" title="Invert Black & White Manga Page"
+                    class="manga-btn px-2.5 py-1 text-xs font-mono font-bold rounded-md bg-white dark:bg-zinc-900">
+                    <span class="dark:hidden">◐ Dark Ink</span>
+                    <span class="hidden dark:inline">◑ Light Paper</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Edit Mode Helper Bar -->
+    <div id="edit-toolbar" class="no-print hidden border-b-2 border-ink dark:border-white bg-zinc-100 dark:bg-zinc-900">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs font-mono">
+            <div>
+                <strong>✎ Edit Mode Active:</strong> Click any text, project, or skill to customize. Click <strong>Export index.html</strong> when done!
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="openLinksModal()" class="manga-btn px-2.5 py-1 rounded bg-white dark:bg-zinc-800 font-semibold">
+                    Edit URLs & Handle
+                </button>
+                <button onclick="resetTemplate()" class="manga-btn px-2.5 py-1 rounded bg-white dark:bg-zinc-800 font-semibold">
+                    Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN MANGA PORTFOLIO PAGE -->
+    <main id="portfolio-page" class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-10 flex flex-col gap-6">
+
+        <!-- PANEL 1: HERO & CHIBI MASCOT PANEL -->
+        <section class="manga-panel rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+            <!-- Top Corner Manga Metadata -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-zinc-200 dark:border-zinc-800 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-ink dark:bg-white"></span>
+                    <span class="editable">PORTFOLIO_VOLUME_01 // FOUNDATION_CS</span>
+                </div>
+                <span class="editable">(｡•̀ᴗ-)✧ open to internships & study collabs</span>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8">
+                <!-- Left: Custom Cute Monochrome Chibi CS Student Mascot SVG -->
+                <div class="flex flex-col items-center shrink-0">
+                    <button onclick="cycleMascotMood()" title="Click me! (｡•̀ᴗ-)✧"
+                        class="chibi-float group relative w-32 h-32 sm:w-36 sm:h-36 rounded-2xl border-2 border-ink dark:border-white bg-zinc-50 dark:bg-zinc-900 flex items-center justify-center p-2 cursor-pointer focus:outline-none">
+                        <!-- Custom Monochrome Chibi Anime Developer SVG -->
+                        <svg id="chibi-svg" viewBox="0 0 140 140" class="w-full h-full stroke-ink dark:stroke-white" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Cat-Ear Headphones Band -->
+                            <path d="M34 62 C34 34, 106 34, 106 62" stroke-width="3.2"/>
+                            <!-- Left Cat Ear -->
+                            <path d="M35 45 L32 24 L50 36 Z" class="fill-white dark:fill-zinc-900"/>
+                            <path d="M38 41 L36 30 L45 36 Z" class="fill-ink dark:fill-white" stroke="none"/>
+                            <!-- Right Cat Ear -->
+                            <path d="M105 45 L108 24 L90 36 Z" class="fill-white dark:fill-zinc-900"/>
+                            <path d="M102 41 L104 30 L95 36 Z" class="fill-ink dark:fill-white" stroke="none"/>
+
+                            <!-- Headphone Ear Cups -->
+                            <rect x="25" y="54" width="11" height="22" rx="5" class="fill-ink dark:fill-white"/>
+                            <rect x="104" y="54" width="11" height="22" rx="5" class="fill-ink dark:fill-white"/>
+
+                            <!-- Chibi Face Outline -->
+                            <path d="M38 60 C38 86, 50 96, 70 96 C90 96, 102 86, 102 60 C102 42, 88 35, 70 35 C52 35, 38 42, 38 60 Z" class="fill-white dark:fill-zinc-900"/>
+
+                            <!-- Fluffy Anime Hair Bangs -->
+                            <path d="M38 58 C41 43, 52 36, 70 36 C88 36, 99 43, 102 58 C95 50, 88 47, 82 54 C77 46, 71 45, 66 55 C60 46, 52 47, 46 55 C43 51, 40 54, 38 58 Z" class="fill-ink dark:fill-white"/>
+                            <!-- Cute Ahoge (Hair Sprout) -->
+                            <path d="M70 35 C68 25, 77 20, 81 25 C77 26, 74 30, 74 35" stroke-width="2.4"/>
+
+                            <!-- Round Coding Glasses -->
+                            <circle cx="55" cy="67" r="10" class="fill-white dark:fill-zinc-900" stroke-width="2.2"/>
+                            <circle cx="85" cy="67" r="10" class="fill-white dark:fill-zinc-900" stroke-width="2.2"/>
+                            <path d="M65 67 L75 67" stroke-width="2.2"/>
+
+                            <!-- Eyes (Dynamic Expression Layer) -->
+                            <g id="mascot-eyes">
+                                <!-- Happy Default Eyes -->
+                                <circle cx="55" cy="67" r="3.2" class="fill-ink dark:fill-white" stroke="none"/>
+                                <circle cx="54" cy="65.8" r="1" class="fill-white dark:fill-zinc-900" stroke="none"/>
+                                <circle cx="85" cy="67" r="3.2" class="fill-ink dark:fill-white" stroke="none"/>
+                                <circle cx="84" cy="65.8" r="1" class="fill-white dark:fill-zinc-900" stroke="none"/>
+                            </g>
+
+                            <!-- Cute Manga Blush Lines -->
+                            <path d="M44 75 L47 73 M48 76 L51 74" stroke-width="1.6"/>
+                            <path d="M90 74 L93 76 M94 73 L97 75" stroke-width="1.6"/>
+
+                            <!-- Mouth (Dynamic Expression Layer) -->
+                            <g id="mascot-mouth">
+                                <path d="M66 78 Q70 82 74 78" stroke-width="2.2"/>
+                            </g>
+
+                            <!-- Hoodie Shoulders -->
+                            <path d="M36 124 C38 105, 50 99, 70 99 C90 99, 102 105, 104 124" class="fill-ink dark:fill-white"/>
+                            <!-- Hoodie Drawstrings -->
+                            <path d="M61 101 L61 111 M79 101 L79 111" class="stroke-white dark:stroke-ink" stroke-width="2"/>
+
+                            <!-- Tiny Laptop in Front -->
+                            <rect x="44" y="108" width="52" height="26" rx="4" class="fill-white dark:fill-zinc-900" stroke-width="2.4"/>
+                            <text x="70" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" class="fill-ink dark:fill-white" stroke="none">&lt;/&gt;</text>
+                        </svg>
+                        <span class="no-print absolute -bottom-2.5 px-2 py-0.5 text-[10px] font-mono font-bold bg-ink text-white dark:bg-white dark:text-ink rounded border border-ink dark:border-white">
+                            tap me!
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Right: Speech Bubble + Name + Warm Human Intro -->
+                <div class="flex-1 text-center sm:text-left space-y-3.5">
+                    <!-- Interactive Speech Bubble -->
+                    <div class="inline-block">
+                        <div class="speech-bubble rounded-xl px-3.5 py-1.5 font-mono text-xs font-medium">
+                            <span id="mascot-speech">konnichiwa! i'm danil — let's build cool stuff (｡•̀ᴗ-)✧</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                            <h1 class="editable font-display text-3xl sm:text-4xl font-bold tracking-tight">
+                                Lee Danil
+                            </h1>
+                            <span id="hero-handle" class="editable font-mono text-xs px-2.5 py-1 rounded-md border border-ink dark:border-white bg-zinc-100 dark:bg-zinc-900 font-semibold">
+                                @leedanil
+                            </span>
+                        </div>
+                        <p class="editable font-mono text-sm sm:text-base text-zinc-600 dark:text-zinc-300 font-medium mt-1">
+                            Computer Science Foundation Student · Aspiring Software Developer
+                        </p>
+                    </div>
+
+                    <p class="editable text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-2xl">
+                        Hi! I'm Danil — a CS Foundation student turning late-night curiosity, sketches, and matcha into clean, working code. Right now I'm mastering the fundamentals of algorithms, Python, C++, and web development one commit at a time.
+                    </p>
+
+                    <!-- Social & Action Links Row -->
+                    <div class="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-2.5 text-xs font-mono">
+                        <a id="link-github" href="https://github.com" target="_blank" rel="noopener noreferrer" data-url="github.com/leedanil"
+                           class="print-url-hint manga-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ink text-white dark:bg-white dark:text-ink font-semibold">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+                            <span class="editable">github.com/leedanil</span>
+                        </a>
+
+                        <button onclick="copyStudentEmail()" class="no-print manga-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-zinc-900 font-semibold">
+                            <span>✉</span>
+                            <span id="student-email" class="editable">lee.danil@cs-student.dev</span>
+                            <span class="text-[10px] px-1.5 py-0.2 bg-zinc-100 dark:bg-zinc-800 rounded border border-zinc-300 dark:border-zinc-700">copy</span>
+                        </button>
+
+                        <a id="link-linkedin" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" data-url="linkedin.com/in/leedanil"
+                           class="print-url-hint manga-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-zinc-900 font-semibold">
+                            <span>in/</span>
+                            <span class="editable">leedanil</span>
+                        </a>
+
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1.5 text-zinc-600 dark:text-zinc-400">
+                            <span>📍</span>
+                            <span class="editable">Almaty / Remote</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL 2: CURRENTLY LEARNING & CS FOUNDATION QUEST LOG -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-6">
+            <!-- Left 7 Cols: Foundation CS Quest Log -->
+            <div class="md:col-span-7 manga-panel rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-ink dark:border-white">
+                        <h2 class="font-display text-lg font-bold tracking-tight flex items-center gap-2">
+                            <span>★</span>
+                            <span>Foundation CS Quest Log</span>
+                        </h2>
+                        <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">2025 – 2026</span>
+                    </div>
+
+                    <div class="space-y-3.5 text-xs sm:text-sm">
+                        <!-- Quest Item 1 -->
+                        <div class="p-3 rounded-xl border border-zinc-300 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/70 flex items-start justify-between gap-3">
+                            <div>
+                                <p class="editable font-bold">Algorithms & Data Structures Basics</p>
+                                <p class="editable text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">Arrays, linked lists, stacks, recursion, binary search & Big-O complexity.</p>
+                            </div>
+                            <span class="editable font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-ink text-white dark:bg-white dark:text-ink shrink-0">
+                                In Progress
+                            </span>
+                        </div>
+
+                        <!-- Quest Item 2 -->
+                        <div class="p-3 rounded-xl border border-zinc-300 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/70 flex items-start justify-between gap-3">
+                            <div>
+                                <p class="editable font-bold">Discrete Math & Boolean Logic</p>
+                                <p class="editable text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">Sets, truth tables, proof techniques, modular arithmetic & graph theory intro.</p>
+                            </div>
+                            <span class="editable font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded border border-ink dark:border-white shrink-0">
+                                Leveling Up
+                            </span>
+                        </div>
+
+                        <!-- Quest Item 3 -->
+                        <div class="p-3 rounded-xl border border-zinc-300 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/70 flex items-start justify-between gap-3">
+                            <div>
+                                <p class="editable font-bold">Full-Stack Web & Git Workflows</p>
+                                <p class="editable text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">Semantic HTML, responsive CSS, vanilla JS, REST APIs, Git branching & Linux CLI.</p>
+                            </div>
+                            <span class="editable font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded border border-ink dark:border-white shrink-0">
+                                Building
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                    <span class="editable">Current streak: learning every single day</span>
+                    <span>૮ ˶ᵔ ᵕ ᵔ˶ ა</span>
+                </div>
+            </div>
+
+            <!-- Right 5 Cols: Monochrome Tech Toolkit -->
+            <div class="md:col-span-5 manga-panel rounded-2xl p-6 flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between pb-3 border-b-2 border-ink dark:border-white">
+                        <h2 class="font-display text-lg font-bold tracking-tight">
+                            &lt;/&gt; Toolkit & Languages
+                        </h2>
+                        <span class="font-mono text-xs text-zinc-500">v1.0</span>
+                    </div>
+
+                    <div class="space-y-3 text-xs">
+                        <div>
+                            <p class="editable font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-semibold mb-1.5">Programming</p>
+                            <div class="flex flex-wrap gap-1.5 font-mono">
+                                <span class="editable px-2.5 py-1 rounded-md border border-ink dark:border-white font-semibold">Python</span>
+                                <span class="editable px-2.5 py-1 rounded-md border border-ink dark:border-white font-semibold">C / C++</span>
+                                <span class="editable px-2.5 py-1 rounded-md border border-ink dark:border-white font-semibold">JavaScript</span>
+                                <span class="editable px-2.5 py-1 rounded-md border border-zinc-400 dark:border-zinc-600">SQL (Basics)</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="editable font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-semibold mb-1.5">Web & UI</p>
+                            <div class="flex flex-wrap gap-1.5 font-mono">
+                                <span class="editable px-2.5 py-1 rounded-md border border-ink dark:border-white font-semibold">HTML5</span>
+                                <span class="editable px-2.5 py-1 rounded-md border border-ink dark:border-white font-semibold">CSS3 / Tailwind</span>
+                                <span class="editable px-2.5 py-1 rounded-md border border-zinc-400 dark:border-zinc-600">SVG Art</span>
+                                <span class="editable px-2.5 py-1 rounded-md border border-zinc-400 dark:border-zinc-600">DOM / Fetch</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="editable font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-semibold mb-1.5">Dev Environment</p>
+                            <div class="flex flex-wrap gap-1.5 font-mono">
+                                <span class="editable px-2.5 py-1 rounded-md border border-ink dark:border-white font-semibold">Git & GitHub</span>
+                                <span class="editable px-2.5 py-1 rounded-md border border-zinc-400 dark:border-zinc-600">Linux / Bash</span>
+                                <span class="editable px-2.5 py-1 rounded-md border border-zinc-400 dark:border-zinc-600">VS Code</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Decorative Manga Screentone Bar -->
+                <div class="no-print mt-5 h-3 w-full screentone-strip rounded border border-ink dark:border-white opacity-60"></div>
+            </div>
+        </section>
+
+        <!-- PANEL 3: FEATURED STUDENT PROJECTS (WITH FILTER TABS) -->
+        <section class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <h2 class="font-display text-xl font-bold tracking-tight">
+                        Pinned GitHub Projects
+                    </h2>
+                    <span class="font-mono text-xs px-2 py-0.5 rounded border border-ink dark:border-white">
+                        4 repos
+                    </span>
+                </div>
+
+                <!-- Tag Filter Buttons -->
+                <div class="no-print flex flex-wrap items-center gap-1.5 font-mono text-xs">
+                    <button onclick="filterProjects('all', this)" class="proj-filter active manga-btn px-3 py-1 rounded-md bg-ink text-white dark:bg-white dark:text-ink font-semibold">
+                        All
+                    </button>
+                    <button onclick="filterProjects('Python', this)" class="proj-filter manga-btn px-3 py-1 rounded-md bg-white dark:bg-zinc-900 font-semibold">
+                        Python
+                    </button>
+                    <button onclick="filterProjects('Web', this)" class="proj-filter manga-btn px-3 py-1 rounded-md bg-white dark:bg-zinc-900 font-semibold">
+                        Web
+                    </button>
+                    <button onclick="filterProjects('CS Logic', this)" class="proj-filter manga-btn px-3 py-1 rounded-md bg-white dark:bg-zinc-900 font-semibold">
+                        CS Logic
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2x2 Manga Project Panels -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Project 1 -->
+                <article data-category="Web CS Logic" class="project-card manga-panel manga-panel-hover rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="editable font-mono text-base font-bold underline decoration-2 underline-offset-4">
+                                cs-foundation-notes
+                            </a>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-ink dark:border-white shrink-0">
+                                ★ 24
+                            </span>
+                        </div>
+                        <p class="editable text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mb-4">
+                            Interactive study notebook & sorting algorithm step-by-step visualizer built while learning bubble sort, binary search, recursion trees, and Big-O notation.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs font-mono">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="editable px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 font-semibold">JavaScript</span>
+                            <span class="editable px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">CS Logic</span>
+                        </div>
+                        <a href="https://github.com" target="_blank" class="no-print font-bold hover:underline">code ↗</a>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article data-category="Python" class="project-card manga-panel manga-panel-hover rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="editable font-mono text-base font-bold underline decoration-2 underline-offset-4">
+                                study-buddy-cli
+                            </a>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-ink dark:border-white shrink-0">
+                                ★ 19
+                            </span>
+                        </div>
+                        <p class="editable text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mb-4">
+                            Cute command-line Pomodoro focus timer & daily task tracker in Python that cheers you on with kaomoji milestones and saves study streak logs to JSON.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs font-mono">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="editable px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 font-semibold">Python</span>
+                            <span class="editable px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">CLI</span>
+                        </div>
+                        <a href="https://github.com" target="_blank" class="no-print font-bold hover:underline">code ↗</a>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article data-category="Web" class="project-card manga-panel manga-panel-hover rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="editable font-mono text-base font-bold underline decoration-2 underline-offset-4">
+                                mono-anime-portfolio
+                            </a>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-ink dark:border-white shrink-0">
+                                ★ 31
+                            </span>
+                        </div>
+                        <p class="editable text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mb-4">
+                            This minimalist black-and-white manga-inspired developer CV & portfolio built from scratch with semantic HTML, custom SVG chibi art, and zero-dependency JS.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs font-mono">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="editable px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 font-semibold">HTML/CSS</span>
+                            <span class="editable px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">Web</span>
+                        </div>
+                        <a href="https://github.com" target="_blank" class="no-print font-bold hover:underline">live ↗</a>
+                    </div>
+                </article>
+
+                <!-- Project 4 -->
+                <article data-category="Python CS Logic" class="project-card manga-panel manga-panel-hover rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="editable font-mono text-base font-bold underline decoration-2 underline-offset-4">
+                                mini-calc-parser
+                            </a>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-ink dark:border-white shrink-0">
+                                ★ 15
+                            </span>
+                        </div>
+                        <p class="editable text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mb-4">
+                            Tokenizer and recursive-descent math expression evaluator built in Python to understand how compilers parse operator precedence and abstract syntax trees.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs font-mono">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="editable px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 font-semibold">Python</span>
+                            <span class="editable px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">CS Logic</span>
+                        </div>
+                        <a href="https://github.com" target="_blank" class="no-print font-bold hover:underline">code ↗</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- PANEL 4: EDUCATION & STUDENT MILESTONES -->
+        <section class="manga-panel rounded-2xl p-6 sm:p-7">
+            <div class="flex items-center justify-between pb-3 mb-5 border-b-2 border-ink dark:border-white">
+                <h2 class="font-display text-lg sm:text-xl font-bold tracking-tight">
+                    Education & Student Milestones
+                </h2>
+                <span class="font-mono text-xs text-zinc-500">٩(ˊᗜˋ*)و</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Education Block -->
+                <div class="relative pl-5 border-l-2 border-ink dark:border-white space-y-2">
+                    <span class="no-print absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-ink dark:bg-white"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-1">
+                        <h3 class="editable font-bold text-base">Foundation Program in Computer Science</h3>
+                        <span class="editable font-mono text-xs px-2 py-0.5 rounded bg-ink text-white dark:bg-white dark:text-ink font-semibold">
+                            2025 – Present
+                        </span>
+                    </div>
+                    <p class="editable font-mono text-xs text-zinc-600 dark:text-zinc-400">
+                        School of Computing & Digital Technologies
+                    </p>
+                    <ul class="list-disc list-outside ml-4 space-y-1 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed pt-1">
+                        <li class="editable">Core modules: Programming Fundamentals (Python & C++), Mathematics for Computing, Web Technologies, and Computer Systems.</li>
+                        <li class="editable">Maintaining strong coursework performance while building weekly side projects to apply theory in practice.</li>
+                    </ul>
+                </div>
+
+                <!-- Activities & Community Block -->
+                <div class="relative pl-5 border-l-2 border-zinc-400 dark:border-zinc-600 space-y-2">
+                    <span class="no-print absolute -left-[7px] top-1 w-3 h-3 rounded-full border-2 border-ink dark:border-white bg-white dark:bg-ink"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-1">
+                        <h3 class="editable font-bold text-base">Coding Club & Open-Source Practice</h3>
+                        <span class="editable font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                            Active Member
+                        </span>
+                    </div>
+                    <p class="editable font-mono text-xs text-zinc-600 dark:text-zinc-400">
+                        Student Developer Community & Hackathons
+                    </p>
+                    <ul class="list-disc list-outside ml-4 space-y-1 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed pt-1">
+                        <li class="editable">Collaborate with peers on beginner-friendly hackathon prototypes, Git code reviews, and weekly algorithm problem-solving sessions.</li>
+                        <li class="editable">Documenting study notes openly on GitHub to help fellow foundation-year students learn faster.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Minimal Manga Footer (Hidden on Print) -->
+    <footer class="no-print max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+        <span>crafted in black & white by lee danil (｡•̀ᴗ-)✧</span>
+        <span>ready for <code class="px-1.5 py-0.5 border border-zinc-300 dark:border-zinc-700 rounded">leedanil.github.io</code></span>
+    </footer>
+
+    <!-- Modal: Edit GitHub Handle & Social URLs -->
+    <div id="links-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+        <div class="manga-panel w-full max-w-md rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between border-b-2 border-ink dark:border-white pb-2.5">
+                <h3 class="font-mono text-sm font-bold">Configure Handle & Links</h3>
+                <button onclick="closeLinksModal()" class="font-mono text-sm font-bold px-2">✕</button>
+            </div>
+            <div class="space-y-3 text-xs font-mono">
+                <div>
+                    <label class="block mb-1 font-semibold">GitHub Username</label>
+                    <input id="input-handle" type="text" placeholder="leedanil" class="w-full px-3 py-2 rounded-lg border-2 border-ink dark:border-white bg-white dark:bg-zinc-900 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block mb-1 font-semibold">GitHub Profile URL</label>
+                    <input id="input-gh" type="url" placeholder="https://github.com/leedanil" class="w-full px-3 py-2 rounded-lg border-2 border-ink dark:border-white bg-white dark:bg-zinc-900 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block mb-1 font-semibold">LinkedIn URL</label>
+                    <input id="input-li" type="url" placeholder="https://linkedin.com/in/leedanil" class="w-full px-3 py-2 rounded-lg border-2 border-ink dark:border-white bg-white dark:bg-zinc-900 focus:outline-none">
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+                <button onclick="closeLinksModal()" class="manga-btn px-3 py-1.5 text-xs font-mono rounded-md bg-white dark:bg-zinc-900">Cancel</button>
+                <button onclick="saveLinksModal()" class="manga-btn px-3.5 py-1.5 text-xs font-mono font-bold rounded-md bg-ink text-white dark:bg-white dark:text-ink">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monochrome Toast Notification -->
+    <div id="toast" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="manga-panel px-4 py-2.5 rounded-xl font-mono text-xs font-semibold flex items-center gap-2">
+            <span>✦</span>
+            <span id="toast-text">Copied!</span>
+        </div>
+    </div>
+
+    <script>
+        let isEditing = false;
+        const originalSnapshot = document.getElementById('portfolio-page').innerHTML;
+
+        // 1. Cute Interactive Chibi Mascot Expressions & Speech Bubbles
+        const mascotStates = [
+            {
+                speech: "konnichiwa! i'm danil — let's build cool stuff (｡•̀ᴗ-)✧",
+                eyes: `
+                    <circle cx="55" cy="67" r="3.2" class="fill-ink dark:fill-white" stroke="none"/>
+                    <circle cx="54" cy="65.8" r="1" class="fill-white dark:fill-zinc-900" stroke="none"/>
+                    <circle cx="85" cy="67" r="3.2" class="fill-ink dark:fill-white" stroke="none"/>
+                    <circle cx="84" cy="65.8" r="1" class="fill-white dark:fill-zinc-900" stroke="none"/>
+                `,
+                mouth: `<path d="M66 78 Q70 82 74 78" stroke-width="2.2"/>`
+            },
+            {
+                speech: "studying recursion & big-o notation... brain loading! ૮ ˶ᵔ ᵕ ᵔ˶ ა",
+                eyes: `
+                    <path d="M51 67 Q55 63 59 67" stroke-width="2.3"/>
+                    <path d="M81 67 Q85 63 89 67" stroke-width="2.3"/>
+                `,
+                mouth: `<circle cx="70" cy="79" r="2.2" class="fill-ink dark:fill-white" stroke="none"/>`
+            },
+            {
+                speech: "compiling matcha + python scripts... 0 errors! ٩(ˊᗜˋ*)و",
+                eyes: `
+                    <path d="M51 65 L57 67 L51 69" stroke-width="2.2"/>
+                    <path d="M89 65 L83 67 L89 69" stroke-width="2.2"/>
+                `,
+                mouth: `<path d="M65 77 Q70 83 75 77 Z" class="fill-ink dark:fill-white"/>`
+            },
+            {
+                speech: "git commit -m 'another step in foundation cs' ~",
+                eyes: `
+                    <circle cx="55" cy="67" r="3.2" class="fill-ink dark:fill-white" stroke="none"/>
+                    <path d="M81 67 L89 67" stroke-width="2.4"/>
+                `,
+                mouth: `<path d="M66 79 Q70 81 74 78" stroke-width="2.2"/>`
+            }
+        ];
+
+        let moodIndex = 0;
+        function cycleMascotMood() {
+            moodIndex = (moodIndex + 1) % mascotStates.length;
+            const state = mascotStates[moodIndex];
+            const speechEl = document.getElementById('mascot-speech');
+            const eyesEl = document.getElementById('mascot-eyes');
+            const mouthEl = document.getElementById('mascot-mouth');
+
+            if (speechEl) speechEl.textContent = state.speech;
+            if (eyesEl) eyesEl.innerHTML = state.eyes;
+            if (mouthEl) mouthEl.innerHTML = state.mouth;
+        }
+
+        // 2. Inverted Monochrome Manga Mode (White Paper vs Dark Ink)
+        (function initMonochromeMode() {
+            const saved = localStorage.getItem('danil-mono-theme');
+            if (saved === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+
+        function toggleInvertedManga() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('danil-mono-theme', isDark ? 'dark' : 'light');
+        }
+
+        // 3. Filter Student Projects by Tag
+        function filterProjects(category, btn) {
+            document.querySelectorAll('.proj-filter').forEach(b => {
+                b.classList.remove('active', 'bg-ink', 'text-white', 'dark:bg-white', 'dark:text-ink');
+                b.classList.add('bg-white', 'dark:bg-zinc-900');
+            });
+
+            btn.classList.add('active', 'bg-ink', 'text-white', 'dark:bg-white', 'dark:text-ink');
+            btn.classList.remove('bg-white', 'dark:bg-zinc-900');
+
+            document.querySelectorAll('.project-card').forEach(card => {
+                const tags = card.getAttribute('data-category') || '';
+                if (category === 'all' || tags.includes(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 4. Copy Student Email Helper
+        function copyStudentEmail() {
+            const emailText = document.getElementById('student-email')?.textContent.trim() || 'lee.danil@cs-student.dev';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = emailText;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Copied ${emailText} (｡•̀ᴗ-)✧`);
+            } catch (e) {
+                showToast('Could not copy automatically');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 5. Inline Edit Mode for Easy Customization
+        function toggleEditMode() {
+            isEditing = !isEditing;
+            if (isEditing) {
+                document.body.classList.add('edit-mode');
+                document.querySelectorAll('.editable').forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                    const anchor = el.closest('a');
+                    if (anchor && anchor.hasAttribute('href')) {
+                        anchor.dataset.hrefBackup = anchor.getAttribute('href');
+                        anchor.removeAttribute('href');
+                    }
+                });
+                document.getElementById('btn-edit-label').textContent = 'Done Editing';
+                document.getElementById('edit-pill').classList.remove('hidden');
+                document.getElementById('edit-toolbar').classList.remove('hidden');
+                showToast('Edit mode on — click any text to customize!');
+            } else {
+                exitEditMode();
+                showToast('Saved in view! Click Export index.html to download.');
+            }
+        }
+
+        function exitEditMode() {
+            isEditing = false;
+            document.body.classList.remove('edit-mode');
+            document.querySelectorAll('.editable').forEach(el => {
+                el.removeAttribute('contenteditable');
+                const anchor = el.closest('a');
+                if (anchor && anchor.dataset.hrefBackup) {
+                    anchor.setAttribute('href', anchor.dataset.hrefBackup);
+                }
+            });
+            document.getElementById('btn-edit-label').textContent = 'Edit Profile';
+            document.getElementById('edit-pill').classList.add('hidden');
+            document.getElementById('edit-toolbar').classList.add('hidden');
+        }
+
+        function resetTemplate() {
+            document.getElementById('portfolio-page').innerHTML = originalSnapshot;
+            if (isEditing) {
+                document.querySelectorAll('.editable').forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                    const anchor = el.closest('a');
+                    if (anchor && anchor.hasAttribute('href')) {
+                        anchor.dataset.hrefBackup = anchor.getAttribute('href');
+                        anchor.removeAttribute('href');
+                    }
+                });
+            }
+            showToast('Reset back to original template');
+        }
+
+        // 6. Configure Links & Handle Modal
+        function openLinksModal() {
+            const handle = document.getElementById('hero-handle').textContent.replace('@', '').trim();
+            const gh = document.getElementById('link-github');
+            const li = document.getElementById('link-linkedin');
+
+            document.getElementById('input-handle').value = handle;
+            document.getElementById('input-gh').value = gh.dataset.hrefBackup || gh.getAttribute('href') || '';
+            document.getElementById('input-li').value = li.dataset.hrefBackup || li.getAttribute('href') || '';
+
+            const modal = document.getElementById('links-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLinksModal() {
+            const modal = document.getElementById('links-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveLinksModal() {
+            const handle = document.getElementById('input-handle').value.trim();
+            const ghUrl = document.getElementById('input-gh').value.trim();
+            const liUrl = document.getElementById('input-li').value.trim();
+
+            if (handle) {
+                document.getElementById('hero-handle').textContent = `@${handle}`;
+                document.getElementById('nav-handle').textContent = `@${handle}`;
+            }
+            if (ghUrl) {
+                const gh = document.getElementById('link-github');
+                gh.dataset.hrefBackup = ghUrl;
+                if (!isEditing) gh.href = ghUrl;
+                const clean = ghUrl.replace(/^https?:\/\//, '');
+                gh.querySelector('span').textContent = clean;
+                gh.setAttribute('data-url', clean);
+            }
+            if (liUrl) {
+                const li = document.getElementById('link-linkedin');
+                li.dataset.hrefBackup = liUrl;
+                if (!isEditing) li.href = liUrl;
+                const clean = liUrl.replace(/^https?:\/\/(www\.)?linkedin\.com\/in\//, '');
+                li.querySelector('span:last-child').textContent = clean;
+                li.setAttribute('data-url', liUrl.replace(/^https?:\/\//, ''));
+            }
+
+            closeLinksModal();
+            showToast('Updated handle & links!');
+        }
+
+        // 7. Export Clean Standalone index.html for GitHub Pages
+        function exportIndexHTML() {
+            if (isEditing) exitEditMode();
+
+            const name = document.querySelector('h1')?.textContent.trim() || 'Lee Danil';
+            document.title = `${name} — CS Foundation Student | GitHub CV`;
+
+            const clone = document.documentElement.cloneNode(true);
+            const toast = clone.querySelector('#toast');
+            if (toast) toast.classList.add('translate-y-20', 'opacity-0');
+            const modal = clone.querySelector('#links-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+            const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast('Downloaded index.html for GitHub Pages!');
+        }
+
+        // 8. Toast Helper
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
